@@ -1,0 +1,46 @@
+# Local patient datasets and exported observations
+/training_setA
+/training_setB
+/cleaned_data.csv
+/combined_data.csv
+*.psv
+/live_buffer/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets.toml
+*.pem
+*.key
+
+# Simulator sessions
+/simulation_runs/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+/submission/
+*.zip
+*.zip.sha256
+/.archify/
+/playwright-report/
+/test-results/
+/delivery_tools/
+
+# Large historical experiment outputs
+/*_results/
+/threshold_optimization_v2/
+/alert_policy_resultsV2/
+/presentation/
+/เอกสารงานวิจัย/
