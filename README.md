@@ -1,7 +1,9 @@
 # SepsisLens
-
 ระบบต้นแบบเฝ้าระวังผู้ป่วย ICU ด้วย frozen XGBoost, SIRS และสรุปข้อมูลภาษาไทยผ่าน Gemini
 
+# ผู้พัฒนา
+นาย สรวิศ ผดุงกุล
+นาย ภาณุ  พรธวัลวงศา
 **Research Prototype — Not for Clinical Use**
 
 ## ติดตั้ง
