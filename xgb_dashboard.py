@@ -398,14 +398,20 @@ def render_bed_management(database,snapshot):
                     st.warning(f'รับเข้าไม่สำเร็จ: {exc}')
 
 
-def render():
+def render(*, session_database=None):
     st.set_page_config(page_title='SepsisLens V1.0 — ภาพรวม ICU',layout='wide',initial_sidebar_state='collapsed')
     presentation()
     render_branding()
     st.sidebar.caption('XGBoost รุ่นที่ตรึงไว้ • แจ้งเตือนเมื่อถึงเกณฑ์ครั้งแรก • ไม่เกินหนึ่งครั้งต่อผู้ป่วยต่อ admission')
     st.sidebar.caption('Raw Model Score ไม่ใช่ความน่าจะเป็นทางคลินิกที่ปรับเทียบแล้ว การแจ้งเตือนไม่ยืนยัน Sepsis')
     st.sidebar.caption('V1.0 Research Demo: Frozen XGBoost • Legacy Ensemble: OUT OF SCOPE (เก็บไฟล์เดิมไว้)')
-    database = Path(st.sidebar.text_input('ฐานข้อมูลจำลองแยก',str(DEFAULT_SIM_DB),key='xgb-db-path')).expanduser()
+    if session_database is None:
+        database = Path(st.sidebar.text_input('ฐานข้อมูลจำลองแยก',str(DEFAULT_SIM_DB),key='xgb-db-path')).expanduser()
+    else:
+        database = Path(st.session_state.setdefault('xgb-db-path', str(session_database)))
+        if database.parent.resolve() != Path(session_database).parent.resolve():
+            raise ValueError('ฐานข้อมูลเดโมต้องอยู่ใน session ของผู้เข้าชม')
+        st.sidebar.caption('การจำลองส่วนตัวสำหรับผู้เข้าชมคนนี้')
     bed_count = st.sidebar.selectbox('จำนวนเตียงสำหรับ session ใหม่',BED_COUNTS,index=3,key='xgb-new-bed-count')
     st.sidebar.button('สร้าง session สาธิตใหม่',on_click=_new_demo,args=(str(database),bed_count))
     st.sidebar.caption('จำนวนเตียงใช้กับ session ใหม่เท่านั้น ปุ่มสร้าง session ใช้ฐานข้อมูลแยก '
@@ -525,7 +531,8 @@ def render():
     search = filters[0].text_input('ค้นหารหัสผู้ป่วย',placeholder='เช่น p000001',key='ward-search',on_change=_remember_widget,args=('ward-search',))
     hospital = filters[1].selectbox('โรงพยาบาล',['ทั้งหมด']+sorted({b['hospital'] for b in beds}),key='ward-hospital',on_change=_remember_widget,args=('ward-hospital',))
     alert_filter = filters[2].selectbox('สถานะแจ้งเตือน',['ทั้งหมด']+list(STATUS.values()),key='ward-alert',on_change=_remember_widget,args=('ward-alert',))
-    st.sidebar.caption(f'ฐานข้อมูล: {database}')
+    if session_database is None:
+        st.sidebar.caption(f'ฐานข้อมูล: {database}')
 
     @st.fragment(run_every=f'{interval}s')
     def live_view():

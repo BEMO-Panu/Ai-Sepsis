@@ -89,3 +89,38 @@ tests/conftest.py ตรวจ SHA256 ของ frozen artifacts ทั้งห
 คลังนี้รวม tests สำหรับ runtime ส่วนผลการประเมิน Phase 4 และชุดวิจัยเต็มเก็บแยกในโครงการต้นฉบับ
 
 โมเดลและ imputer รวมไว้เพื่อเปิดโปรแกรมได้โดยไม่ต้องฝึกใหม่
+
+## Interactive Demo สำหรับเปิดผ่านเว็บ
+
+ไฟล์เริ่มต้นสำหรับโฮสต์คือ `streamlit_app.py`
+
+```bash
+python3 -m streamlit run streamlit_app.py
+```
+
+หน้าแรกอธิบายโครงการและมีปุ่มเปิดเดโม ผู้เข้าชมแต่ละ session ใช้ฐานข้อมูลชั่วคราวคนละชุด
+ประวัติเดโมออนไลน์อาจหายเมื่อ session ถูกเก็บกวาดหรือบริการรีสตาร์ต
+การเปิดไฟล์ xgb_dashboard.py ตามปกติยังใช้ฐานข้อมูลในเครื่องตามเดิม
+
+ครั้งแรกที่เปิดเดโม ระบบโหลดข้อมูลผู้ป่วยที่กำหนดไว้ 24 รายจาก PhysioNet
+(โรงพยาบาล A 12 รายและ B 12 ราย) และเทียบ SHA256 กับ web_demo_sources.json ก่อนใช้งาน
+รองรับการแสดง 4, 8, 12 และ 20 เตียงตาม session และมีผู้ป่วยสำรองสำหรับรับใหม่
+ข้อมูลที่โหลดเก็บในเครื่องโฮสต์ ชุด GitHub มีเฉพาะรายการไฟล์และ hash
+การเดโมใช้ข้อมูลกลุ่มเดิมแบบกำหนดรายชื่อ ไม่ใช่ผลประเมินความแม่นยำชุดใหม่
+
+### ตั้งค่าบน Streamlit Community Cloud
+
+1. เข้าสู่ระบบที่ https://share.streamlit.io/ และเชื่อมบัญชี GitHub
+2. เลือก Create app และ Deploy from GitHub
+3. Repository ใช้ `BEMO-Panu/Ai-Sepsis`
+4. Branch ใช้ `main`
+5. Main file path ใช้ `streamlit_app.py`
+6. ใช้ Python ที่รองรับ requirements-runtime.txt และกด Deploy
+7. เปิด URL ที่บริการสร้าง แล้วทดสอบเปิดเดโมก่อนนำลิงก์ไปใส่ใน Resume
+
+Gemini เป็นส่วนเสริม ผู้เข้าชมเปิดเดโมหลักได้ด้วยสรุปตามกฎ
+หากตั้ง GEMINI_API_KEY ระดับเซิร์ฟเวอร์ ทุก session อาจใช้โควตาของ key นั้น
+สำหรับเว็บสาธารณะ ใช้ช่อง key เฉพาะ session เมื่อจะสาธิต Gemini
+
+แหล่งข้อมูล https://physionet.org/content/challenge-2019/1.0.0/
+เอกสารการ deploy https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app
