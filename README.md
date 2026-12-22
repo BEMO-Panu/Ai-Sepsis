@@ -1,7 +1,17 @@
 # SepsisLens
 ระบบต้นแบบเฝ้าระวังผู้ป่วย ICU ด้วย frozen XGBoost, SIRS และสรุปข้อมูลภาษาไทยผ่าน Gemini
 
-# ผู้พัฒนา
+## Dashboard preview
+
+[Open the Streamlit demo](https://sepsislens-bemo.streamlit.app/) · Research prototype for simulation only
+
+SepsisLens replays ICU records one hour at a time. The dashboard compares alerts from a frozen XGBoost model with alerts based on SIRS criteria. Select a bed to inspect the score history, see which measurements are missing and trace when each alert first appeared.
+
+![SepsisLens dashboard with a simulated ICU bed list, patient details and separate XGBoost and SIRS charts](docs/sepsislens-dashboard.png)
+
+In this example, the selected bed has a SIRS alert while the model score remains below its threshold. The two charts show how those signals changed over five hours. The raw model score is not a calibrated probability.
+
+## ผู้พัฒนา
 นาย สรวิศ ผดุงกุล
 
 นาย ภาณุ  พรธวัลวงศา  
